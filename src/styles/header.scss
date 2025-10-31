@@ -1,0 +1,16 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f2f2f2;
+  padding: 1rem 2rem;
+}
+.logo { font-weight: bold; font-size: 1.2rem; }
+nav a {
+  margin-left: 1rem;
+  color: #333;
+}
+nav a.active {
+  color: var(--accent);
+  font-weight: 600;
+}
