@@ -64,6 +64,7 @@ export default function Contact() {
                         Name
                       </label>
                       <Field name="name">
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
                         {({ field }: any) => (
                           <Input
                             {...field}
@@ -85,6 +86,7 @@ export default function Contact() {
                         Email
                       </label>
                       <Field name="email">
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
                         {({ field }: any) => (
                           <Input
                             {...field}
@@ -107,6 +109,7 @@ export default function Contact() {
                         Message
                       </label>
                       <Field name="message">
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
                         {({ field }: any) => (
                           <textarea
                             {...field}
