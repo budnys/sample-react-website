@@ -18,6 +18,25 @@ export function useContactForm() {
     setStatus({ type: "idle", message: "" });
   }, []);
 
+  const handleCaptchaVerify = useCallback((token: string) => {
+    setCaptchaToken(token);
+  }, []);
+
+  const handleCaptchaError = useCallback((err: string) => {
+    setCaptchaToken(null);
+    setStatus({ type: "error", message: "Captcha verification failed. Please try again." });
+    console.error("hCaptcha error:", err);
+  }, []);
+
+  const handleCaptchaExpire = useCallback(() => {
+    setCaptchaToken(null);
+  }, []);
+
+  const handleChallengeExpire = useCallback(() => {
+    setCaptchaToken(null);
+    setStatus({ type: "error", message: "Captcha challenge expired. Please try again." });
+  }, []);
+
   const handleSubmit = async (
     values: ContactFormValues,
     { resetForm }: { resetForm: () => void }
@@ -60,11 +79,14 @@ export function useContactForm() {
 
   return {
     captchaToken,
-    setCaptchaToken,
     captchaRef,
     isSubmitting,
     status,
     clearStatus,
     handleSubmit,
+    handleCaptchaVerify,
+    handleCaptchaError,
+    handleCaptchaExpire,
+    handleChallengeExpire,
   };
 }

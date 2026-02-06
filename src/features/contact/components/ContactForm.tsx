@@ -26,12 +26,15 @@ const HCAPTCHA_SITEKEY = import.meta.env.VITE_HCAPTCHA_SITEKEY || "10000000-ffff
 export function ContactForm() {
   const {
     captchaToken,
-    setCaptchaToken,
     captchaRef,
     isSubmitting,
     status,
     clearStatus,
     handleSubmit,
+    handleCaptchaVerify,
+    handleCaptchaError,
+    handleCaptchaExpire,
+    handleChallengeExpire,
   } = useContactForm();
 
   return (
@@ -149,8 +152,10 @@ export function ContactForm() {
                   <div className="scale-90 sm:scale-100 origin-center">
                     <HCaptcha
                       sitekey={HCAPTCHA_SITEKEY}
-                      onVerify={setCaptchaToken}
-                      onExpire={() => { setCaptchaToken(null); }}
+                      onVerify={handleCaptchaVerify}
+                      onError={handleCaptchaError}
+                      onExpire={handleCaptchaExpire}
+                      onChalExpired={handleChallengeExpire}
                       ref={captchaRef}
                     />
                   </div>
