@@ -12,7 +12,7 @@ export default function Home() {
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary-900/95 via-primary-800/90 to-gray-900/95 dark:from-gray-900/95 dark:via-primary-900/90 dark:to-gray-950/95 z-10"></div>
+          <div className="absolute inset-0 bg-linear-to-br from-primary-900/95 via-primary-800/90 to-gray-900/95 dark:from-gray-900/95 dark:via-primary-900/90 dark:to-gray-950/95 z-10"></div>
           <img
             src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=80"
             alt="Family Adventure Background"
@@ -32,7 +32,7 @@ export default function Home() {
             {/* Main Heading */}
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 text-white leading-tight">
               Welcome to Our
-              <span className="block mt-2 bg-gradient-to-r from-primary-300 via-primary-200 to-white bg-clip-text text-transparent">
+              <span className="block mt-2 bg-linear-to-r from-primary-300 via-primary-200 to-white bg-clip-text text-transparent">
                 Family Adventures
               </span>
             </h1>
@@ -91,7 +91,7 @@ export default function Home() {
       </section>
 
       {/* Latest Adventure Section */}
-      <section className="py-24 bg-gradient-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800">
+      <section className="py-24 bg-linear-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-800">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             {/* Section Header */}
@@ -117,12 +117,12 @@ export default function Home() {
                     alt={latest.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                  <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent"></div>
                   
                   {/* Content Overlay */}
                   <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
                     <div className="flex flex-wrap gap-3 mb-4">
-                      {latest.tags?.slice(0, 3).map((tag: string, index: number) => (
+                      {latest.tags.slice(0, 3).map((tag: string, index: number) => (
                         <span
                           key={index}
                           className="inline-flex items-center px-4 py-1.5 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full text-xs font-medium text-white"
@@ -166,7 +166,7 @@ export default function Home() {
       </section>
 
       {/* Call to Action Section */}
-      <section className="py-24 bg-gradient-to-r from-primary-600 to-primary-500 dark:from-primary-900 dark:to-primary-800">
+      <section className="py-24 bg-linear-to-r from-primary-600 to-primary-500 dark:from-primary-900 dark:to-primary-800">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <Users className="w-16 h-16 text-white/90 mx-auto mb-6" />
